@@ -1,1 +1,1 @@
-### ## # Welcome to the hunterlog wiki!
+### Welcome to the hunterlog wiki!
