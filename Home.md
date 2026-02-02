@@ -16,3 +16,37 @@ This project does NOT replace your master (or main) log or logging software. It'
 * Log QSOs to your main logger via UDP or TCP connection
 * Use CAT control to immediately jump to a spot
   * supports: FLRIG, RIGCTLD, and N3FJP's CAT API (more possible)
+* Runs on multiple platforms
+
+# Installation
+
+Currently, installation is completely manual. Download the zip file from the *Release* page for your operating system. Unzip the files to a place **you will remember** and run the executable.
+
+Here's what that might look like if you extract the file to a folder named `my_hunterlog_dir`.
+
+```bash
+$ cd my_hunterlog_dir
+$ tree /F
+Folder PATH listing
+
+C:.
+│   hunterlog.exe
+│   logging.conf
+│
+└───data
+        continents.json
+        sota_associations.json
+        wwbota_continents.json
+```
+
+> The data directory should be bundled with the zip. It and the files within it must be present when launching the executable file.
+
+## MacOS
+
+Installation is the same as the other platforms; however, the executable is bundled into a `.app` file. The data folder and the log file are located within that bundle. You can see them by right clicking the `.app` file and clicking `Show app contents`
+
+🚨 Critically, MacOS will quarantine the application because it is unsigned (no: I won't be buying a codesign certificate from Apple for $100 USD per year). Therefore you must run this command to allow the application to run:
+
+```bash
+xattr -r -d com.apple.quarantine Hunterlog.app
+```
