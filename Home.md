@@ -50,3 +50,5 @@ Installation is the same as the other platforms; however, the executable is bund
 ```bash
 xattr -r -d com.apple.quarantine Hunterlog.app
 ```
+
+
