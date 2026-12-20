@@ -10,12 +10,13 @@ The footer shows the Hunterlog application version and SQLite database schema ve
 
 The main menu is at the top and includes:
 
-- **Configuration**: application, radio, logger, program, scanning, WSJT-X, and QRZ.com settings
-- **Stats**: POTA, SOTA, WWFF, and imported logging statistics
-- **Map**: map views and hunting information
+- **Configuration**: general application, alerts, and callsign notes configurations
+- **Stats**: Import of hunter stats for POTA, SOTA, WWFF, and import of operator qsos, POTA location update, and HamAlert tool
+- **Map**: daily QSO map view and hunting information
 - **Extras**: maintenance, migration, debug, and file tools
-- Refresh control
-- Configured alerts
+- Quick bar area with various controls: band condition, WSJT-X status, Freq read button, and CW WPM control
+- Refresh button
+
 
 Below the menu are the QSO entry fields and activator/reference information panels. The filter bar sits above the spot table.
 
@@ -37,10 +38,10 @@ The table reloads when filters or spot data change.
 
 Use the filter bar to limit the spot table by:
 
-- Hide QRT
-- Hide hunted
+- Hide QRT spots
+- Hide already hunted spots
 - Only new references
-- Show hidden spots
+- Show hidden spots - spots hidden by user
 - Band
 - Mode
 - Continent
@@ -59,7 +60,7 @@ Clicking a spot fills the QSO fields from its activation data:
 - Callsign
 - Frequency
 - Mode
-- Sent RST
+- Sent RST *(the order of the RST boxes can be swapped via a setting)*
 - Received RST
 - Reference and program
 - Date and time
@@ -73,7 +74,7 @@ The QSO timer can be stopped or replaced with a manual time. Press **Escape** or
 ### Logging buttons
 
 - **Log**: saves the QSO locally and sends it to the configured master logger
-- **Spot + Log**: logs the QSO and posts or re-posts the POTA spot
+- **Spot + Log**: logs the QSO like Log and also posts or re-posts the POTA spot
 - **Spot**: posts or re-spots the POTA activation without logging a QSO
 - **Clear**: clears the QSO entry and reference information
 - **Multiop**: allows logging the activation for additional operators
@@ -83,19 +84,19 @@ Only POTA spotting is currently supported. Spot + Log and Spot use POTA activati
 
 ### POTA spot comments
 
-The POTA comment can include:
+The POTA spot comment includes the value you configure in settings **QTH String**. Also, text in **Comments** is appended after the bracketed RST/QTH portion. It appears like so:
 
 ```text
 [RST QTH] optional comments
 ```
 
-For example, `RST Sent=57` and `QTH String=South TX` produces:
+For example, `RST Sent=57` and `QTH String=South TX` with the QSO comment `thanks Bob` produces:
 
 ```text
-[57 South TX]
+[57 South TX] thanks Bob
 ```
 
-Text in **Comments** is appended after the bracketed RST/QTH portion.
+
 
 ### Multi-operator logging
 
@@ -105,7 +106,8 @@ Use **Multiop** to enter comma-separated additional callsigns. Hunterlog creates
 
 Use **N-FER** for POTA activations covering multiple parks. Enter the other park references, separated by commas.
 
-The hunt count is updated for each reference. The ADIF log entry contains the combined POTA references and comments. POTA spot comments can also contain a Hunterlog/POTAPlus-style N-FER marker so other Hunterlog users can fill the additional references automatically.
+The hunt count is updated for each reference. The ADIF log entry contains the combined POTA references and comments. POTA spot comments can also contain a Hunterlog/POTAPlus-style N-FER marker `{Also: US-1234,US-4321}` so other Hunterlog users can fill the additional references automatically. It will also
+parse other style comments as well. 
 
 ## Activator information
 
@@ -116,13 +118,17 @@ Selecting a spot displays activator data, local hunt counts, POTA data when avai
 - Open the activator's QRZ.com page
 - Open RBN or PSK views for CW and digital callsigns
 
-QRZ.com lookup credentials are configured under **Configuration > QRZ.com**. POTA activator data is used when associated with a POTA account.
+QRZ.com lookup credentials are configured under **Configuration > QRZ.com**. POTA activator data is always prioritized over QRZ data. The QRZ.com lookup is just a fallback but there are plenty of people who activate SOTA who don't have a POTA account. It's better to get their name from QRZ than have an empty screen.
 
 ## Reference information
 
+You can view this information clicking the small park Icon under the Activator/person icon.
+
 Selecting a spot also displays the reference, title, program-specific data, location, and a map. The map, distance, and bearing use the reference and your configured gridsquare.
 
-Supported reference types include POTA parks, SOTA summits, WWFF references, WWBOTA references, and WHOTA references.
+Also displayed are the QSO counts for the reference and some helpful badges: `NEW REF` and `NEW BAND`
+
+You can click on title displayed to go to the program's webpage for the reference.
 
 ## Configuration
 
@@ -145,7 +151,7 @@ Open **Configuration** from the top menu.
 - Highlight references never worked by the local database
 - Swap RST sent/received field order
 - Display distances in miles or kilometers
-- Show or hide band-condition information
+- Show or hide band-condition information in the Quick bar area
 - Set a custom HamQSL band-condition image URL
 
 Display settings are stored locally and can take effect without changing the database.
@@ -165,7 +171,9 @@ Common defaults:
 | ACLog | 127.0.0.1 | 1100 |
 | DXLabs | 127.0.0.1 | 52002 |
 
-Configure the CW and FT-x mode strings expected by the radio. Optional CW RIT offsets add a random or fixed frequency offset for CW QSY operations.
+Configure the CW and FT-x mode strings expected by the radio. For example, my Flex 6600 uses `CWU` for CW Mode and `DIGU` for FT-x modes. 
+
+Optional CW RIT offsets add a random or fixed frequency offset for CW QSY operations.
 
 ### Logging
 
@@ -185,11 +193,11 @@ TCP/UDP/AClog/Log4OM/WSJT-X use a host and port. Common port examples are Log4OM
 
 For Wavelog, enter the instance URL and API key, refresh the station profile list, and select a station. The configured gridsquare should match the selected Wavelog station profile. Advanced Wavelog radio integration can provide radio frequency and mode to Wavelog.
 
-For QRZ.com logging, enter the QRZ.com logbook API key. The separate QRZ.com tab stores the QRZ.com username and password securely in the operating-system keyring for lookups.
+For QRZ.com logging, enter the QRZ.com logbook API key. This is a separate from the QRZ.com tab which stores the QRZ.com username and password for doing fallback lookups on activators
 
 ### Programs
 
-Enable or disable POTA, SOTA, WWFF, WWBOTA, and WHOTA spot sources. Restart Hunterlog after changing enabled programs.
+Enable or disable POTA, SOTA, WWFF, WWBOTA, and WHOTA spot sources. You must restart Hunterlog after changing enabled programs for it to take effect.
 
 ### Scanning
 
@@ -216,8 +224,8 @@ Advanced WSJT-X integration monitors UDP packets and can:
 - Mark recognized Hunterlog spots as hunted
 - Highlight callsigns in WSJT-X
 - Apply separate hunted, spotted, and new-reference highlighting colors
-- Forward received QSOs to the configured master logger
-- Save or forward received data according to forwarding settings
+- Logged internally to Hunterlog
+- Forward received QSOs to the configured master logger. Can be disabled.
 
 Set the WSJT-X server IP and UDP port only if they differ from the default values. Multicast addresses can be used when WSJT-X sends packets by multicast.
 
@@ -225,18 +233,16 @@ Set the WSJT-X server IP and UDP port only if they differ from the default value
 
 The **Stats** menu provides POTA import and helper tools:
 
-- **Park Stats**: import `hunter_parks.csv` from POTA. This downloads and caches park metadata and hunted counts.
+- **Park Stats**: import exported csv files from program websites.
 - **Operator Stats**: import a master ADIF log to calculate activator QSO counts.
 - **Location Stats**: download POTA location metadata and calculate hunted park totals per location.
-- **HamAlert**: generate unhunted POTA parks for a selected location
+- **HamAlert**: generate a list of un-hunted POTA parks for a selected location (state) to paste into HamAlert.
 
 Hunterlog statistics are local convenience data, not an authoritative record. POTA.app is the authoritative source.
 
-Park, location, and operator imports can take time. Re-importing park statistics replaces hunt counts from the newly imported CSV.
-
 ## Alerts
 
-Configured alerts appear in the main menu area and can notify hunters of references or callsigns matching alert criteria. Dismissed alerts may return on the next spot refresh; snoozed alerts remain hidden for the configured snooze period.
+Configured alerts appear in the main menu area and can notify hunters of references or callsigns matching alert criteria. Dismissed alerts may return on the next spot refresh; snoozed alerts remain hidden for the configured snooze period (10 minutes). 
 
 Alert controls include:
 
@@ -253,4 +259,4 @@ The application stores important local data in:
 - `hunter.adi`: local ADIF backup of logged QSOs
 - `index.log`: application log
 
-Back up `spots.db` before upgrading or replacing an installation. The footer displays the database schema version, which can help with troubleshooting.
+The location of these files depends on your operating system. You can use the extra menu to 'Open User Dir' and 'View Log File' to help locate them.
