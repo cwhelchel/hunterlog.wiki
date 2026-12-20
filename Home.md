@@ -34,29 +34,22 @@ xattr -r -d com.apple.quarantine Hunterlog.app
 3. Launch Hunterlog.
 4. Open **Configuration** and set at least your callsign and six-character Maidenhead gridsquare.
 
-The application creates its local database and supporting files on first run. Back up `spots.db` before upgrading or changing database-related configuration.
-
-On Linux, a downloaded executable may need to be made executable:
-
-```bash
-chmod +x hunterlog
-./hunterlog
-```
+The application creates its local database and supporting files on first run. You can back up `spots.db` before upgrading but it's no longer necessary as Hunterlog will back it up before any database upgrades.
 
 ## First configuration
 
 Open **Configuration** from the top menu. The dialog has these tabs:
 
-- **General**: callsign, gridsquare, transmit power, maximum spot age, POTA QTH string, RST-in-spot behavior, and base-callsign hunting matches
+- **General**: callsign, gridsquare, transmit power, maximum spot age, POTA QTH string, and base-callsign hunting matches
 - **Display**: theme, spot age format, new-reference highlighting, RST field order, imperial units, band conditions, and HamQSL image URL
 - **CAT**: radio control interface, host and port, CW/FTx mode names, and optional CW RIT offsets
 - **Logging**: master logger or online logbook selection and connection settings
 - **Programs**: enable or disable individual OTA spot sources
 - **Scanning**: scan dwell time and comma-separated modes to skip
 - **WSJT-X**: advanced integration, highlighting colors, UDP settings, and remote logger forwarding
-- **QRZ.com**: lookup credentials
+- **QRZ.com**: lookup information for activators without a pota.app account
 
-Saving configuration restarts or reloads the application interface as needed. Program enablement changes require restarting Hunterlog.
+Saving configuration restarts or reloads the application interface as needed. Changing some options, like enabling/disabling OTA Programs, requires restarting Hunterlog.
 
 ## Supported spot programs
 
@@ -74,21 +67,19 @@ Only enabled program sources are downloaded and processed.
 
 Hunterlog can send QSOs to:
 
-- TCP
-- UDP
-- ACLog
+- Any logger that accepts adif via a TCP or UDP socket
+- N3FJP's ACLog
 - Log4OM
-- WSJT-X UDP
 - Wavelog
 - QRZ.com
 
-TCP and UDP use ADIF data. Wavelog requires an instance URL, API key, and station profile. QRZ.com logging requires a QRZ.com logbook API key and the appropriate subscription. The WSJT-X tab can forward QSOs received from WSJT-X to the configured master logger.
+Wavelog requires an instance URL, API key, and station profile. QRZ.com logging requires a QRZ.com logbook API key and the appropriate subscription. The WSJT-X tab can forward QSOs received from WSJT-X to the configured master logger.
 
 ## CAT control
 
-Supported CAT interfaces are FLRIG, rigctld, ACLog, DXLabs, WSJT-X (MacLoggerDX), and Flex SmartSDR.
+Supported CAT interfaces are FLRIG, rigctld, ACLog, DXLabs, MacLoggerDX, and Flex SmartSDR.
 
-Use `127.0.0.1` when the CAT program runs on the same computer. Common ports are:
+Use `127.0.0.1` for the IP address when the CAT program runs on the same computer. Common ports are:
 
 | Interface | Default port |
 | --- | --- |
